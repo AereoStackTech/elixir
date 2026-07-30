@@ -37,10 +37,10 @@ export async function createProduct(data: ProductInput) {
   }
 }
 
-export async function deleteProduct(id: String) {
+export async function deleteProduct(id: string) {
   try {
     await prisma.product.delete({
-      where: { id: id as string },
+      where: { id: id },
     });
 
     revalidatePath("/products");
